@@ -20,6 +20,18 @@ public class BaseApi {
                 .extract().response();
     }
 
+    // ── GET with query params (a List value becomes repeated params: income=a&income=b) ──
+    public Response getWithParams(String endpoint, java.util.Map<String, ?> params) {
+        var request = given().spec(RestAssuredConfig.getAuthRequestSpec(TokenManager.getToken()));
+        params.forEach((k, v) -> {
+            if (v instanceof java.util.Collection<?> c) request.queryParam(k, c);
+            else request.queryParam(k, v);
+        });
+        return request.when().get(endpoint)
+                .then().spec(RestAssuredConfig.getAnyResponseSpec())
+                .extract().response();
+    }
+
     // ── POST with body ────────────────────────────────────────────────────
     public Response post(String endpoint, Object body) {
         return given()

@@ -21,6 +21,14 @@ public class UserProfileRequest {
     private String motherTongue;
     private String hometown;
     private String aboutMe;
+    private String publicDescription;
+    // Basic info + location
+    private String dateOfBirth;   // "yyyy-MM-dd"
+    private String height;
+    private String maritalStatus;
+    private String currentAddress;
+    private String currentState;
+    private String currentPincode;
     private String smokingHabit;
     private String drinkingHabit;
     private String foodPreference;

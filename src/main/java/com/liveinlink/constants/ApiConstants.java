@@ -10,6 +10,17 @@ public class ApiConstants {
     public static final String PROFILE_PHOTO   = "/users/photo/profile";
     public static final String VERIFY_PHOTO    = "/users/photo/verification";
 
+    // Compatibility Quiz
+    public static final String COMPAT_ANSWERS  = "/compatibility/answers";
+    public static final String COMPAT_MATCHES  = "/compatibility/matches";
+
+    // Member search
+    public static final String MEMBER_SEARCH   = "/users/search";
+    public static final String MEMBER_BROWSE   = "/users/browse";
+    public static final String ONBOARDING      = "/users/onboarding";
+    public static final String ACCOUNT_ME      = "/users/me";
+    public static final String BLOCKED_LIST    = "/users/blocked";
+
     // HTTP Status codes
     public static final int STATUS_OK          = 200;
     public static final int STATUS_BAD_REQUEST = 400;

@@ -10,8 +10,10 @@ public class TokenManager {
 
     public static String getToken() {
         if (authToken == null || authToken.isEmpty()) {
-            // Fall back to config.properties token
-            authToken = ConfigReader.get("AUTH_TOKEN");
+            // -DAUTH_TOKEN=<jwt> wins (keeps tokens out of git); else config.properties
+            String fromCli = System.getProperty("AUTH_TOKEN");
+            authToken = (fromCli != null && !fromCli.isBlank())
+                    ? fromCli : ConfigReader.get("AUTH_TOKEN");
         }
         return authToken;
     }

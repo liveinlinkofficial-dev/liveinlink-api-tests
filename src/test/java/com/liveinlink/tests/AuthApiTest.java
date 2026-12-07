@@ -74,4 +74,30 @@ public class AuthApiTest extends BaseApiTest {
                 "Invalid token should return error status"
         );
     }
+
+    // ── Terms consent field (2026-11-16) ─────────────────────────────────
+    @Test(description = "acceptedTermsVersion is accepted by /auth/verify: a bad Firebase token is still a clean 400, not 500")
+    public void testVerifyTokenWithTermsVersionStillValidatesFirebase() {
+        io.restassured.response.Response r = io.restassured.RestAssured.given().contentType("application/json")
+                .body(java.util.Map.of("firebaseToken", "not-a-real-token", "acceptedTermsVersion", "2026-11-16"))
+                .when().post(com.liveinlink.api.endpoints.ApiEndpoints.verifyToken()).then().extract().response();
+        org.testng.Assert.assertEquals(r.statusCode(), 400, r.asString());
+        org.testng.Assert.assertEquals(r.jsonPath().getBoolean("success"), false);
+    }
+
+    @Test(description = "GET /users/profile exposes termsVersion + termsAcceptedAt (read-only)")
+    public void testProfileShowsTermsFields() {
+        String token = com.liveinlink.utils.TokenManager.getToken();
+        if (token == null || token.isBlank()) throw new org.testng.SkipException("AUTH_TOKEN not set");
+        io.restassured.response.Response r = io.restassured.RestAssured.given().header("Authorization", "Bearer " + token)
+                .when().get(com.liveinlink.api.endpoints.ApiEndpoints.userProfile()).then().extract().response();
+        org.testng.Assert.assertTrue(r.asString().contains("\"termsVersion\""), r.asString());
+        // Read-only: posting it must not change it
+        String before = r.jsonPath().getString("termsVersion");
+        io.restassured.RestAssured.given().header("Authorization", "Bearer " + token).contentType("application/json")
+                .body(java.util.Map.of("termsVersion", "1999-01-01")).when().post(com.liveinlink.api.endpoints.ApiEndpoints.userProfile());
+        String after = io.restassured.RestAssured.given().header("Authorization", "Bearer " + token)
+                .when().get(com.liveinlink.api.endpoints.ApiEndpoints.userProfile()).jsonPath().getString("termsVersion");
+        org.testng.Assert.assertEquals(after, before, "termsVersion must not be settable through the profile API");
+    }
 }

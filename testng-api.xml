@@ -12,12 +12,40 @@
     <test name="Auth API Tests">
         <classes>
             <class name="com.liveinlink.tests.AuthApiTest"/>
+            <class name="com.liveinlink.tests.TokenSecurityApiTest"/>
+            <class name="com.liveinlink.tests.AccountDeletionApiTest"/>
+            <class name="com.liveinlink.tests.SafetyApiTest"/>
+            <class name="com.liveinlink.tests.ActivityApiTest"/>
+            <class name="com.liveinlink.tests.MessageApiTest"/>
+            <class name="com.liveinlink.tests.DashboardApiTest"/>
+            <class name="com.liveinlink.tests.CompareApiTest"/>
+            <class name="com.liveinlink.tests.NotificationApiTest"/>
+            <class name="com.liveinlink.tests.AdminApiTest"/>
         </classes>
     </test>
 
     <test name="User Profile API Tests">
         <classes>
             <class name="com.liveinlink.tests.UserProfileApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Compatibility API Tests">
+        <classes>
+            <class name="com.liveinlink.tests.CompatibilityApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Member Search API Tests">
+        <classes>
+            <class name="com.liveinlink.tests.MemberSearchApiTest"/>
+            <class name="com.liveinlink.tests.MemberBrowseApiTest"/>
+        </classes>
+    </test>
+
+    <test name="Onboarding API Tests">
+        <classes>
+            <class name="com.liveinlink.tests.OnboardingApiTest"/>
         </classes>
     </test>
 
